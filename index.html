@@ -15,281 +15,348 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen flex justify-center">
 
   <!-- Container Mobile-First App -->
-  <div class="w-full max-w-md bg-slate-50 min-h-screen shadow-xl flex flex-col relative pb-20">
+  <div class="w-full max-w-md bg-slate-50 min-h-screen shadow-xl flex flex-col relative">
 
-    <!-- Top Header -->
-    <header class="bg-emerald-600 text-white px-4 py-3.5 sticky top-0 z-30 shadow-sm flex items-center justify-between">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="bg-white text-emerald-600 font-extrabold text-lg w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0">
+    <!-- ========================================== -->
+    <!-- LAYAR AWAL: LOGIN PERAN (PEMBELI / PENJUAL)-->
+    <!-- ========================================== -->
+    <div id="login-screen" class="flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-emerald-600 via-emerald-700 to-slate-900 text-white">
+      <div class="pt-4 space-y-3 text-center">
+        <div class="w-16 h-16 bg-white text-emerald-600 rounded-2xl mx-auto flex items-center justify-center text-3xl shadow-lg">
           🍱
         </div>
-        <div class="truncate">
-          <h1 class="font-extrabold text-base leading-tight">KantinOn <span class="text-emerald-200 font-semibold text-xs">| Aqsha</span></h1>
-          <p class="text-[11px] text-emerald-100 truncate" id="header-greeting">Halo, Aqsha! Mau jajan apa?</p>
-        </div>
-      </div>
-      <button onclick="openTopUpModal()" class="bg-emerald-700 hover:bg-emerald-800 px-2.5 py-1.5 rounded-xl text-right shrink-0 transition border border-emerald-500/40">
-        <span class="block text-[10px] text-emerald-200">KantinPay • Top Up</span>
-        <span class="font-extrabold text-xs text-white" id="header-balance">Rp50.000</span>
-      </button>
-    </header>
-
-    <!-- ========================================== -->
-    <!-- TAB 1: BERANDA (KATALOG MENU)              -->
-    <!-- ========================================== -->
-    <section id="tab-home" class="tab-content flex-1 p-4 space-y-4">
-      <div class="bg-gradient-to-r from-emerald-600 to-teal-500 rounded-2xl p-4 text-white shadow-sm">
-        <span class="bg-white/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Jam Istirahat Buka</span>
-        <h2 class="font-extrabold text-lg mt-1.5 leading-snug">Pesan dari Kelas, Bebas Antre!</h2>
-        <p class="text-xs text-emerald-50 mt-0.5">Bisa ambil langsung di stan atau diantar ke kelas.</p>
-      </div>
-
-      <div class="relative">
-        <input 
-          type="text" 
-          id="search-input" 
-          oninput="renderMenu()"
-          placeholder="🔍 Cari nasi goreng, geprek, es teh..." 
-          class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
-        />
-      </div>
-
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">Semua</button>
-        <button onclick="setCategory('Makanan Berat')" data-cat="Makanan Berat" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🍛 Makanan Berat</button>
-        <button onclick="setCategory('Camilan')" data-cat="Camilan" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🍟 Camilan</button>
-        <button onclick="setCategory('Minuman')" data-cat="Minuman" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🥤 Minuman</button>
-      </div>
-
-      <div id="menu-list" class="space-y-3"></div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- TAB 2: KERANJANG & CHECKOUT                -->
-    <!-- ========================================== -->
-    <section id="tab-cart" class="tab-content hidden flex-1 p-4 space-y-4">
-      <h2 class="font-extrabold text-lg text-slate-900">🛒 Keranjang Saya</h2>
-
-      <div id="cart-items-container" class="space-y-2.5"></div>
-
-      <div id="checkout-form-box" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3.5 shadow-2xs hidden">
-        <h3 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">Detail Pengambilan & Pembayaran</h3>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pemesan</label>
-            <input type="text" id="checkout-name" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Kelas</label>
-            <input type="text" id="checkout-class" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" />
-          </div>
-        </div>
-
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode Pengambilan</label>
+          <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">Kantin Sekolah Digital</span>
+          <h1 class="text-2xl font-extrabold mt-2.5 tracking-tight">KantinOn <span class="text-emerald-200">| Aqsha</span></h1>
+          <p class="text-xs text-emerald-100 mt-1 max-w-xs mx-auto">
+            Pilih peran masuk terlebih dahulu untuk membedakan fitur pemesanan siswa dan pengelolaan kantin penjual.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 my-6">
+        <!-- Kartu Login Pembeli -->
+        <div class="bg-white text-slate-800 rounded-2xl p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Akses Siswa</span>
+              <h2 class="font-extrabold text-base text-slate-900 mt-1">🛍️ Login sebagai Pembeli</h2>
+            </div>
+            <span class="text-2xl">🎒</span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Jelajahi menu, atur keranjang, top up saldo simulasi, dan pantau status pesanan.
+          </p>
           <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input type="radio" name="delivery-type" value="Ambil di Kantin" checked onchange="updateCartUI()" class="peer hidden" />
-              <div class="text-center text-xs font-semibold py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
-                🏃 Ambil di Kantin
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="delivery-type" value="Diantar ke Kelas" onchange="updateCartUI()" class="peer hidden" />
-              <div class="text-center text-xs font-semibold py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
-                🛵 Antar (+Rp2.000)
-              </div>
-            </label>
+            <input type="text" id="login-buyer-name" placeholder="Nama kamu (opsional)" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="login-buyer-class" placeholder="Kelas (opsional)" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:outline-none focus:border-emerald-600" />
           </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode Pembayaran</label>
-          <select id="payment-method" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white">
-            <option value="KantinPay (Saldo)">💳 KantinPay (Saldo Aplikasi)</option>
-            <option value="GoPay">🟢 GoPay</option>
-            <option value="DANA">🔵 DANA</option>
-            <option value="ATM / Transfer Bank">🏦 ATM / Transfer Bank</option>
-            <option value="Bayar Tunai (Cash)">💵 Bayar Tunai di Kantin</option>
-          </select>
-        </div>
-
-        <div class="pt-2 border-t border-slate-100 space-y-1 text-xs">
-          <div class="flex justify-between text-slate-500"><span>Subtotal Makanan</span><span id="subtotal-price">Rp0</span></div>
-          <div class="flex justify-between text-slate-500"><span>Biaya Antar</span><span id="delivery-fee">Rp0</span></div>
-          <div class="flex justify-between font-extrabold text-sm text-slate-900 pt-1">
-            <span>Total Bayar</span>
-            <span id="total-price" class="text-emerald-600">Rp0</span>
-          </div>
-        </div>
-
-        <button onclick="checkoutOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold py-3 rounded-xl text-sm shadow transition">
-          Konfirmasi & Pesan 🚀
-        </button>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- TAB 3: PESANAN SAYA (STATUS & RIWAYAT)     -->
-    <!-- ========================================== -->
-    <section id="tab-orders" class="tab-content hidden flex-1 p-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-extrabold text-lg text-slate-900">🧾 Pesanan Saya</h2>
-        <button onclick="clearHistory()" class="text-xs text-red-500 font-semibold hover:underline">Hapus Riwayat</button>
-      </div>
-
-      <div id="orders-list" class="space-y-3"></div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- TAB 4: AKUN & PROFIL SISWA                 -->
-    <!-- ========================================== -->
-    <section id="tab-account" class="tab-content hidden flex-1 p-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-extrabold text-lg text-slate-900">👤 Akun Pengguna</h2>
-        <button onclick="openSwitchUserModal()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-xl transition">
-          🔄 Ganti / Tambah Akun
-        </button>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3.5 shadow-2xs">
-        <div id="profile-avatar" class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xl flex items-center justify-center shrink-0">
-          AQ
-        </div>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-extrabold text-base text-slate-900 truncate" id="profile-display-name">Aqsha</h3>
-          <p class="text-xs text-slate-500 truncate" id="profile-display-class">Kelas: XI RPL 1 • WA: 0812-3456-7890</p>
-          <span class="inline-block mt-1 text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Pengguna Aktif</span>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] text-slate-300">Saldo KantinPay</span>
-            <p class="font-extrabold text-2xl mt-0.5" id="profile-balance">Rp50.000</p>
-          </div>
-          <button onclick="openTopUpModal()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow">
-            + Top Up Saldo
+          <button type="button" onclick="loginAsBuyer()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+            Masuk sebagai Pembeli →
           </button>
         </div>
-        <div class="flex items-center gap-1.5 text-[10px] text-slate-300 pt-2 border-t border-slate-700/80 flex-wrap">
-          <span class="bg-white/10 px-2 py-0.5 rounded-md">🏦 BCA • BRI • BNI • Mandiri</span>
-          <span class="bg-white/10 px-2 py-0.5 rounded-md">🟢 GoPay</span>
-          <span class="bg-white/10 px-2 py-0.5 rounded-md">🔵 DANA</span>
-        </div>
-      </div>
 
-      <!-- Tombol Masuk Dashboard Penjual (Dilindungi PIN) -->
-      <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200 flex items-center justify-between gap-3">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full">Mode Petugas Kantin</span>
-          <h4 class="font-extrabold text-sm text-slate-900 mt-1.5">🏪 Dashboard Penjual</h4>
-          <p class="text-[11px] text-slate-600">Atur status antrian, masak, atau sudah jadi (khusus PIN penjual).</p>
-        </div>
-        <button onclick="openSellerPinModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0 transition shadow-xs">
-          🔒 Masuk
-        </button>
-      </div>
-
-      <!-- Riwayat Top Up -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
-        <h4 class="font-bold text-xs text-slate-800 uppercase tracking-wide">Riwayat Top Up Saldo</h4>
-        <div id="topup-history-list" class="space-y-2 text-xs">
-          <p class="text-slate-400 text-center py-3">Belum ada riwayat top up.</p>
-        </div>
-      </div>
-
-      <!-- Form Edit Data Akun -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-        <h4 class="font-bold text-sm text-slate-800">Pengaturan Profil & Pengantaran</h4>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
-          <input type="text" id="input-profile-name" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Tujuan Antar</label>
-          <input type="text" id="input-profile-class" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor HP / WhatsApp</label>
-          <input type="text" id="input-profile-wa" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
-        </div>
-        <button onclick="saveProfile()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
-          Simpan Perubahan Profil
-        </button>
-      </div>
-
-      <p class="text-center text-[11px] text-slate-400 pt-2">KantinOn App v2.3 • Created by Aqsha (2026)</p>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- HALAMAN DASHBOARD KHUSUS PENJUAL           -->
-    <!-- ========================================== -->
-    <section id="tab-seller" class="tab-content hidden flex-1 p-4 space-y-4">
-      <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
-        <div>
-          <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Terverifikasi PIN Penjual</span>
-          <h2 class="font-extrabold text-lg mt-1">🏪 Dashboard Penjual</h2>
-          <p class="text-[11px] text-slate-300">Kelola status pesanan masuk secara langsung</p>
-        </div>
-        <button onclick="exitSellerDashboard()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
-          Keluar
-        </button>
-      </div>
-
-      <!-- Ringkasan Status Pesanan -->
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5">
-          <span class="block text-[10px] font-semibold text-slate-500">Dalam Antrian</span>
-          <span id="count-antrian" class="font-extrabold text-base text-slate-800">0</span>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5">
-          <span class="block text-[10px] font-semibold text-amber-700">Baru Dimasak</span>
-          <span id="count-masak" class="font-extrabold text-base text-amber-600">0</span>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5">
-          <span class="block text-[10px] font-semibold text-emerald-700">Sudah Jadi</span>
-          <span id="count-jadi" class="font-extrabold text-base text-emerald-600">0</span>
-        </div>
-      </div>
-
-      <!-- Daftar Pesanan untuk Diupdate Penjual -->
-      <div id="seller-orders-list" class="space-y-3"></div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- MODAL PIN KHUSUS PENJUAL                   -->
-    <!-- ========================================== -->
-    <div id="seller-pin-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="font-extrabold text-base text-slate-900">🔒 PIN Dashboard Penjual</h3>
-            <p class="text-[11px] text-slate-500">Khusus penjual kantin (PIN default: 1234)</p>
+        <!-- Kartu Login Penjual -->
+        <div class="bg-slate-800/95 text-white rounded-2xl p-4 border border-slate-700 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Wajib PIN Khusus</span>
+              <h2 class="font-extrabold text-base text-white mt-1">🏪 Login sebagai Penjual</h2>
+            </div>
+            <span class="text-2xl">🔒</span>
           </div>
-          <button onclick="closeSellerPinModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+          <p class="text-xs text-slate-300">
+            Khusus petugas kantin untuk mengubah status pesanan (Dalam Antrian, Baru Dimasak, Sudah Jadi).
+          </p>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">PIN Penjual <span class="text-slate-400">(default: 1234)</span></label>
+            <input 
+              type="password" 
+              id="login-seller-pin" 
+              maxlength="8"
+              inputmode="numeric"
+              placeholder="Masukkan PIN penjual"
+              onkeydown="if(event.key==='Enter') loginAsSeller()"
+              class="w-full px-3 py-2 text-sm tracking-widest font-extrabold text-center bg-slate-900 border border-slate-600 rounded-xl text-white focus:outline-none focus:border-amber-400"
+            />
+            <p id="login-seller-error" class="text-[11px] text-red-400 font-semibold mt-1.5 hidden text-center">
+              PIN penjual salah! Pembeli tidak diizinkan masuk ke dashboard penjual.
+            </p>
+          </div>
+          <button type="button" onclick="loginAsSeller()" class="w-full bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow transition">
+            Masuk Dashboard Penjual
+          </button>
         </div>
-
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-slate-700">Masukkan PIN Penjual</label>
-          <input 
-            type="password" 
-            id="seller-pin-input" 
-            maxlength="8"
-            inputmode="numeric"
-            placeholder="••••"
-            onkeydown="if(event.key==='Enter') verifySellerPin()"
-            class="w-full px-3 py-2.5 text-center text-lg tracking-widest font-extrabold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
-          <p id="seller-pin-error" class="text-[11px] text-red-600 font-semibold hidden text-center">PIN salah! Akses ditolak untuk akun siswa.</p>
-        </div>
-
-        <button type="button" onclick="verifySellerPin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
-          Buka Dashboard Penjual
-        </button>
       </div>
+
+      <p class="text-center text-[11px] text-emerald-100/80 pb-1">
+        KantinOn App v3.0 • Project Programming 2026 • Aqsha
+      </p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- AREA APLIKASI SETELAH LOGIN                -->
+    <!-- ========================================== -->
+    <div id="main-app-shell" class="hidden flex-1 flex-col pb-20">
+
+      <!-- Top Header -->
+      <header class="bg-emerald-600 text-white px-4 py-3.5 sticky top-0 z-30 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="bg-white text-emerald-600 font-extrabold text-lg w-9 h-9 rounded-xl flex items-center justify-center shadow-xs shrink-0">
+            🍱
+          </div>
+          <div class="truncate">
+            <h1 class="font-extrabold text-base leading-tight">KantinOn <span class="text-emerald-200 font-semibold text-xs" id="header-role-badge">| Pembeli</span></h1>
+            <p class="text-[11px] text-emerald-100 truncate" id="header-greeting">Halo, Aqsha! Mau jajan apa?</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="header-topup-btn" onclick="openTopUpModal()" class="bg-emerald-700 hover:bg-emerald-800 px-2.5 py-1.5 rounded-xl text-right transition border border-emerald-500/40">
+            <span class="block text-[10px] text-emerald-200">KantinPay</span>
+            <span class="font-extrabold text-xs text-white" id="header-balance">Rp50.000</span>
+          </button>
+          <button onclick="logoutToLoginScreen()" title="Keluar / Ganti Peran" class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold px-2.5 py-2 rounded-xl transition">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- MODE PEMBELI: TAB 1 BERANDA                -->
+      <!-- ========================================== -->
+      <section id="tab-home" class="tab-content flex-1 p-4 space-y-4">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-500 rounded-2xl p-4 text-white shadow-sm">
+          <span class="bg-white/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Jam Istirahat Buka</span>
+          <h2 class="font-extrabold text-lg mt-1.5 leading-snug">Pesan dari Kelas, Bebas Antre!</h2>
+          <p class="text-xs text-emerald-50 mt-0.5">Bisa ambil langsung di stan atau diantar ke kelas.</p>
+        </div>
+
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="renderMenu()"
+            placeholder="🔍 Cari nasi goreng, geprek, es teh..." 
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+          />
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">Semua</button>
+          <button onclick="setCategory('Makanan Berat')" data-cat="Makanan Berat" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🍛 Makanan Berat</button>
+          <button onclick="setCategory('Camilan')" data-cat="Camilan" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🍟 Camilan</button>
+          <button onclick="setCategory('Minuman')" data-cat="Minuman" class="cat-btn bg-white text-slate-600 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">🥤 Minuman</button>
+        </div>
+
+        <div id="menu-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PEMBELI: TAB 2 KERANJANG              -->
+      <!-- ========================================== -->
+      <section id="tab-cart" class="tab-content hidden flex-1 p-4 space-y-4">
+        <h2 class="font-extrabold text-lg text-slate-900">🛒 Keranjang Saya</h2>
+
+        <div id="cart-items-container" class="space-y-2.5"></div>
+
+        <div id="checkout-form-box" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3.5 shadow-2xs hidden">
+          <h3 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">Detail Pengambilan & Pembayaran</h3>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pemesan</label>
+              <input type="text" id="checkout-name" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Kelas</label>
+              <input type="text" id="checkout-class" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode Pengambilan</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="delivery-type" value="Ambil di Kantin" checked onchange="updateCartUI()" class="peer hidden" />
+                <div class="text-center text-xs font-semibold py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                  🏃 Ambil di Kantin
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="delivery-type" value="Diantar ke Kelas" onchange="updateCartUI()" class="peer hidden" />
+                <div class="text-center text-xs font-semibold py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                  🛵 Antar (+Rp2.000)
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode Pembayaran</label>
+            <select id="payment-method" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+              <option value="KantinPay (Saldo)">💳 KantinPay (Saldo Aplikasi)</option>
+              <option value="GoPay">🟢 GoPay</option>
+              <option value="DANA">🔵 DANA</option>
+              <option value="ATM / Transfer Bank">🏦 ATM / Transfer Bank</option>
+              <option value="Bayar Tunai (Cash)">💵 Bayar Tunai di Kantin</option>
+            </select>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-500"><span>Subtotal Makanan</span><span id="subtotal-price">Rp0</span></div>
+            <div class="flex justify-between text-slate-500"><span>Biaya Antar</span><span id="delivery-fee">Rp0</span></div>
+            <div class="flex justify-between font-extrabold text-sm text-slate-900 pt-1">
+              <span>Total Bayar</span>
+              <span id="total-price" class="text-emerald-600">Rp0</span>
+            </div>
+          </div>
+
+          <button onclick="checkoutOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+            Konfirmasi & Pesan 🚀
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PEMBELI: TAB 3 PESANAN SAYA           -->
+      <!-- ========================================== -->
+      <section id="tab-orders" class="tab-content hidden flex-1 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-lg text-slate-900">🧾 Pesanan Saya</h2>
+          <button onclick="clearHistory()" class="text-xs text-red-500 font-semibold hover:underline">Hapus Riwayat</button>
+        </div>
+
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PEMBELI: TAB 4 AKUN                   -->
+      <!-- ========================================== -->
+      <section id="tab-account" class="tab-content hidden flex-1 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-lg text-slate-900">👤 Akun Pembeli</h2>
+          <button onclick="openSwitchUserModal()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-xl transition">
+            🔄 Ganti / Tambah Akun
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3.5 shadow-2xs">
+          <div id="profile-avatar" class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-xl flex items-center justify-center shrink-0">
+            AQ
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-extrabold text-base text-slate-900 truncate" id="profile-display-name">Aqsha</h3>
+            <p class="text-xs text-slate-500 truncate" id="profile-display-class">Kelas: XI RPL 1 • WA: 0812-3456-7890</p>
+            <span class="inline-block mt-1 text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Mode Pembeli</span>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-slate-300">Saldo KantinPay</span>
+              <p class="font-extrabold text-2xl mt-0.5" id="profile-balance">Rp50.000</p>
+            </div>
+            <button onclick="openTopUpModal()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow">
+              + Top Up Saldo
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] text-slate-300 pt-2 border-t border-slate-700/80 flex-wrap">
+            <span class="bg-white/10 px-2 py-0.5 rounded-md">🏦 BCA • BRI • BNI • Mandiri</span>
+            <span class="bg-white/10 px-2 py-0.5 rounded-md">🟢 GoPay</span>
+            <span class="bg-white/10 px-2 py-0.5 rounded-md">🔵 DANA</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+          <h4 class="font-bold text-xs text-slate-800 uppercase tracking-wide">Riwayat Top Up Saldo</h4>
+          <div id="topup-history-list" class="space-y-2 text-xs">
+            <p class="text-slate-400 text-center py-3">Belum ada riwayat top up.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+          <h4 class="font-bold text-sm text-slate-800">Pengaturan Profil & Pengantaran</h4>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+            <input type="text" id="input-profile-name" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Tujuan Antar</label>
+            <input type="text" id="input-profile-class" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor HP / WhatsApp</label>
+            <input type="text" id="input-profile-wa" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <button onclick="saveProfile()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+            Simpan Perubahan Profil
+          </button>
+        </div>
+
+        <button onclick="logoutToLoginScreen()" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold py-2.5 rounded-xl text-xs transition">
+          Keluar / Ganti Peran ke Login
+        </button>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PENJUAL: DASHBOARD PESANAN PENJUAL    -->
+      <!-- ========================================== -->
+      <section id="tab-seller" class="tab-content hidden flex-1 p-4 space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Mode Penjual Terverifikasi</span>
+            <h2 class="font-extrabold text-lg mt-1">🏪 Dashboard Penjual</h2>
+            <p class="text-[11px] text-slate-300">Atur status pesanan: Dalam Antrian, Baru Dimasak, atau Sudah Jadi</p>
+          </div>
+          <button onclick="logoutToLoginScreen()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+            Keluar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <span class="block text-[10px] font-semibold text-sky-700">Dalam Antrian</span>
+            <span id="count-antrian" class="font-extrabold text-base text-sky-700">0</span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <span class="block text-[10px] font-semibold text-amber-700">Baru Dimasak</span>
+            <span id="count-masak" class="font-extrabold text-base text-amber-600">0</span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <span class="block text-[10px] font-semibold text-emerald-700">Sudah Jadi</span>
+            <span id="count-jadi" class="font-extrabold text-base text-emerald-600">0</span>
+          </div>
+        </div>
+
+        <div id="seller-orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Bottom Nav Khusus Pembeli -->
+      <nav id="buyer-bottom-nav" class="fixed bottom-0 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-0.5 text-emerald-600 font-bold w-16">
+          <span class="text-xl">🏠</span>
+          <span class="text-[11px]">Beranda</span>
+        </button>
+
+        <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">🛒</span>
+          <span id="nav-cart-badge" class="hidden absolute -top-1 right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          <span class="text-[11px]">Keranjang</span>
+        </button>
+
+        <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">🧾</span>
+          <span id="nav-orders-badge" class="hidden absolute -top-1 right-2 bg-amber-400 text-slate-900 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          <span class="text-[11px]">Pesanan</span>
+        </button>
+
+        <button onclick="switchTab('account')" id="nav-account" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">👤</span>
+          <span class="text-[11px]">Akun</span>
+        </button>
+      </nav>
     </div>
 
     <!-- ========================================== -->
@@ -373,7 +440,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL GANTI / TAMBAH PENGGUNA              -->
+    <!-- MODAL GANTI / TAMBAH PENGGUNA PEMBELI       -->
     <!-- ========================================== -->
     <div id="switch-user-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
@@ -388,7 +455,7 @@
         <div id="saved-users-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
 
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <h4 class="font-bold text-xs text-slate-800">Buat Akun Baru</h4>
+          <h4 class="font-bold text-xs text-slate-800">Buat Akun Pembeli Baru</h4>
           <input type="text" id="new-user-name" placeholder="Nama lengkap (misal: Raka)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
           <input type="text" id="new-user-class" placeholder="Kelas (misal: XI RPL 2)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
           <button onclick="createNewUser()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
@@ -398,42 +465,14 @@
       </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- BOTTOM NAVIGATION BAR (4 TAB UTAMA)        -->
-    <!-- ========================================== -->
-    <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-0.5 text-emerald-600 font-bold w-16">
-        <span class="text-xl">🏠</span>
-        <span class="text-[11px]">Beranda</span>
-      </button>
-
-      <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
-        <span class="text-xl">🛒</span>
-        <span id="nav-cart-badge" class="hidden absolute -top-1 right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        <span class="text-[11px]">Keranjang</span>
-      </button>
-
-      <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
-        <span class="text-xl">🧾</span>
-        <span id="nav-orders-badge" class="hidden absolute -top-1 right-2 bg-amber-400 text-slate-900 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        <span class="text-[11px]">Pesanan</span>
-      </button>
-
-      <button onclick="switchTab('account')" id="nav-account" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
-        <span class="text-xl">👤</span>
-        <span class="text-[11px]">Akun</span>
-      </button>
-    </nav>
-
   </div>
 
   <!-- ========================================== -->
   <!-- JAVASCRIPT LOGIC                           -->
   <!-- ========================================== -->
   <script>
-    // PIN khusus dashboard penjual (bisa diganti sesuai kebutuhan)
+    // PIN khusus penjual (bisa diubah sesuai kebutuhan)
     const SELLER_PIN = "1234";
-    let sellerUnlocked = false;
 
     const menuData = [
       { id: 1, name: "Nasi Goreng Spesial Kantin", category: "Makanan Berat", price: 12000, stall: "Stand Bu Siti", emoji: "🍛", desc: "Nasi goreng telur ceplok, suwiran ayam, dan kerupuk." },
@@ -457,12 +496,13 @@
 
     const STATUS_OPTIONS = ["Dalam Antrian", "Baru Dimasak", "Sudah Jadi", "Selesai"];
 
+    let currentRole = null; // "buyer" atau "seller"
     let currentCategory = "Semua";
     let cart = [];
-    let orders = JSON.parse(localStorage.getItem("kantinon_orders_v23")) || [];
+    let orders = JSON.parse(localStorage.getItem("kantinon_orders_v30")) || [];
     let isProcessingTopUp = false;
 
-    let usersState = JSON.parse(localStorage.getItem("kantinon_users_v23")) || {
+    let usersState = JSON.parse(localStorage.getItem("kantinon_users_v30")) || {
       activeId: "u-aqsha",
       list: [
         {
@@ -481,14 +521,14 @@
     }
 
     function saveUsersState() {
-      localStorage.setItem("kantinon_users_v23", JSON.stringify(usersState));
+      localStorage.setItem("kantinon_users_v30", JSON.stringify(usersState));
       syncProfileUI();
     }
 
     function saveOrdersState() {
-      localStorage.setItem("kantinon_orders_v23", JSON.stringify(orders));
+      localStorage.setItem("kantinon_orders_v30", JSON.stringify(orders));
       renderOrders();
-      if (sellerUnlocked) renderSellerDashboard();
+      if (currentRole === "seller") renderSellerDashboard();
     }
 
     const formatRp = (num) => "Rp" + Number(num || 0).toLocaleString("id-ID");
@@ -504,61 +544,83 @@
       if (status === "Sudah Jadi") return "bg-emerald-100 text-emerald-800";
       if (status === "Baru Dimasak") return "bg-amber-100 text-amber-800";
       if (status === "Selesai") return "bg-slate-200 text-slate-700";
-      return "bg-sky-100 text-sky-800"; // Dalam Antrian
+      return "bg-sky-100 text-sky-800";
+    }
+
+    // Login Peran Awal
+    function loginAsBuyer() {
+      const typedName = document.getElementById("login-buyer-name").value.trim();
+      const typedClass = document.getElementById("login-buyer-class").value.trim();
+      const user = getActiveUser();
+
+      if (typedName) user.name = typedName;
+      if (typedClass) user.kelas = typedClass;
+      saveUsersState();
+
+      currentRole = "buyer";
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("main-app-shell").classList.remove("hidden");
+      document.getElementById("buyer-bottom-nav").classList.remove("hidden");
+      document.getElementById("header-topup-btn").classList.remove("hidden");
+      document.getElementById("header-role-badge").textContent = "| Pembeli";
+
+      switchTab("home");
+    }
+
+    function loginAsSeller() {
+      const pinInput = document.getElementById("login-seller-pin").value.trim();
+      const errorEl = document.getElementById("login-seller-error");
+
+      if (pinInput !== SELLER_PIN) {
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      document.getElementById("login-seller-pin").value = "";
+      currentRole = "seller";
+
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("main-app-shell").classList.remove("hidden");
+      document.getElementById("buyer-bottom-nav").classList.add("hidden");
+      document.getElementById("header-topup-btn").classList.add("hidden");
+      document.getElementById("header-role-badge").textContent = "| Penjual";
+      document.getElementById("header-greeting").textContent = "Dashboard Petugas Kantin";
+
+      switchTab("seller");
+    }
+
+    function logoutToLoginScreen() {
+      currentRole = null;
+      document.getElementById("login-seller-pin").value = "";
+      document.getElementById("login-seller-error").classList.add("hidden");
+      document.getElementById("main-app-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function switchTab(tabName) {
-      if (tabName === "seller" && !sellerUnlocked) {
-        openSellerPinModal();
-        return;
-      }
+      if (currentRole === "buyer" && tabName === "seller") return;
+      if (currentRole === "seller" && tabName !== "seller") return;
 
       document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
       document.getElementById("tab-" + tabName).classList.remove("hidden");
 
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.remove("text-emerald-600", "font-bold");
-        btn.classList.add("text-slate-400", "font-semibold");
-      });
-      const activeNavTarget = tabName === "seller" ? "account" : tabName;
-      const activeBtn = document.getElementById("nav-" + activeNavTarget);
-      if (activeBtn) {
-        activeBtn.classList.remove("text-slate-400", "font-semibold");
-        activeBtn.classList.add("text-emerald-600", "font-bold");
+      if (currentRole === "buyer") {
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.classList.remove("text-emerald-600", "font-bold");
+          btn.classList.add("text-slate-400", "font-semibold");
+        });
+        const activeBtn = document.getElementById("nav-" + tabName);
+        if (activeBtn) {
+          activeBtn.classList.remove("text-slate-400", "font-semibold");
+          activeBtn.classList.add("text-emerald-600", "font-bold");
+        }
+      } else if (currentRole === "seller") {
+        renderSellerDashboard();
       }
 
-      if (tabName === "seller") renderSellerDashboard();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // PIN Penjual
-    function openSellerPinModal() {
-      document.getElementById("seller-pin-input").value = "";
-      document.getElementById("seller-pin-error").classList.add("hidden");
-      document.getElementById("seller-pin-modal").classList.remove("hidden");
-      document.getElementById("seller-pin-modal").classList.add("flex");
-      setTimeout(() => document.getElementById("seller-pin-input").focus(), 50);
-    }
-
-    function closeSellerPinModal() {
-      document.getElementById("seller-pin-modal").classList.add("hidden");
-      document.getElementById("seller-pin-modal").classList.remove("flex");
-    }
-
-    function verifySellerPin() {
-      const entered = document.getElementById("seller-pin-input").value.trim();
-      if (entered === SELLER_PIN) {
-        sellerUnlocked = true;
-        closeSellerPinModal();
-        switchTab("seller");
-      } else {
-        document.getElementById("seller-pin-error").classList.remove("hidden");
-      }
-    }
-
-    function exitSellerDashboard() {
-      sellerUnlocked = false;
-      switchTab("account");
     }
 
     function renderMenu() {
@@ -776,7 +838,6 @@
       saveOrdersState();
     }
 
-    // Dashboard Penjual
     function renderSellerDashboard() {
       document.getElementById("count-antrian").textContent = orders.filter(o => o.status === "Dalam Antrian").length;
       document.getElementById("count-masak").textContent = orders.filter(o => o.status === "Baru Dimasak").length;
@@ -788,7 +849,7 @@
           <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
             <div class="text-4xl">🍽️</div>
             <p class="text-sm font-bold text-slate-700">Belum ada pesanan masuk</p>
-            <p class="text-xs text-slate-400">Pesanan siswa akan muncul di sini untuk diatur statusnya.</p>
+            <p class="text-xs text-slate-400">Pesanan dari mode pembeli akan muncul di sini.</p>
           </div>
         `;
         return;
@@ -834,13 +895,15 @@
 
     function clearHistory() {
       orders = [];
-      localStorage.removeItem("kantinon_orders_v23");
+      localStorage.removeItem("kantinon_orders_v30");
       saveOrdersState();
     }
 
     function syncProfileUI() {
       const user = getActiveUser();
-      document.getElementById("header-greeting").textContent = `Halo, ${user.name}! Mau jajan apa?`;
+      if (currentRole === "buyer") {
+        document.getElementById("header-greeting").textContent = `Halo, ${user.name}! Mau jajan apa?`;
+      }
       document.getElementById("header-balance").textContent = formatRp(user.balance);
       document.getElementById("profile-avatar").textContent = getInitials(user.name);
       document.getElementById("profile-display-name").textContent = user.name;
