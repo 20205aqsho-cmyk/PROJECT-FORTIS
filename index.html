@@ -45,7 +45,7 @@
             <span class="text-2xl">🎒</span>
           </div>
           <p class="text-xs text-slate-500">
-            Jelajahi menu, atur keranjang, top up saldo simulasi, dan pantau status pesanan.
+            Jelajahi menu, atur keranjang, top up saldo simulasi, dan pantau status pesanan akunmu sendiri.
           </p>
           <div class="grid grid-cols-2 gap-2">
             <input type="text" id="login-buyer-name" placeholder="Nama kamu (opsional)" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:outline-none focus:border-emerald-600" />
@@ -66,7 +66,7 @@
             <span class="text-2xl">🔒</span>
           </div>
           <p class="text-xs text-slate-300">
-            Khusus petugas kantin untuk mengubah status pesanan (Dalam Antrian, Baru Dimasak, Sudah Jadi).
+            Kelola antrian pesanan semua pembeli, tambah/edit menu jualan, riwayat pembeli, dan akun penjual.
           </p>
           <div>
             <label class="block text-[11px] font-semibold text-slate-300 mb-1">PIN Penjual <span class="text-slate-400">(default: 1234)</span></label>
@@ -90,7 +90,7 @@
       </div>
 
       <p class="text-center text-[11px] text-emerald-100/80 pb-1">
-        KantinOn App v3.0 • Project Programming 2026 • Aqsha
+        KantinOn App v3.2 • Project Programming 2026 • Aqsha
       </p>
     </div>
 
@@ -223,8 +223,11 @@
       <!-- ========================================== -->
       <section id="tab-orders" class="tab-content hidden flex-1 p-4 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-extrabold text-lg text-slate-900">🧾 Pesanan Saya</h2>
-          <button onclick="clearHistory()" class="text-xs text-red-500 font-semibold hover:underline">Hapus Riwayat</button>
+          <div>
+            <h2 class="font-extrabold text-lg text-slate-900">🧾 Pesanan Saya</h2>
+            <p id="buyer-orders-owner-label" class="text-[11px] text-slate-500">Khusus akun aktif</p>
+          </div>
+          <button onclick="clearBuyerHistory()" class="text-xs text-red-500 font-semibold hover:underline">Hapus Riwayat</button>
         </div>
 
         <div id="orders-list" class="space-y-3"></div>
@@ -301,18 +304,15 @@
       </section>
 
       <!-- ========================================== -->
-      <!-- MODE PENJUAL: DASHBOARD PESANAN PENJUAL    -->
+      <!-- MODE PENJUAL: BAR 1 PESANAN MASUK          -->
       <!-- ========================================== -->
-      <section id="tab-seller" class="tab-content hidden flex-1 p-4 space-y-4">
+      <section id="tab-seller-orders" class="tab-content hidden flex-1 p-4 space-y-4">
         <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
           <div>
-            <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Mode Penjual Terverifikasi</span>
-            <h2 class="font-extrabold text-lg mt-1">🏪 Dashboard Penjual</h2>
-            <p class="text-[11px] text-slate-300">Atur status pesanan: Dalam Antrian, Baru Dimasak, atau Sudah Jadi</p>
+            <span class="text-[10px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Dashboard Penjual</span>
+            <h2 class="font-extrabold text-lg mt-1">📦 Antrian & Proses Pesanan</h2>
+            <p class="text-[11px] text-slate-300">Atur status: Dalam Antrian, Baru Dimasak, atau Sudah Jadi</p>
           </div>
-          <button onclick="logoutToLoginScreen()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
-            Keluar
-          </button>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
@@ -333,26 +333,196 @@
         <div id="seller-orders-list" class="space-y-3"></div>
       </section>
 
-      <!-- Bottom Nav Khusus Pembeli -->
+      <!-- ========================================== -->
+      <!-- MODE PENJUAL: BAR 2 TAMBAH & EDIT MENU     -->
+      <!-- ========================================== -->
+      <section id="tab-seller-menu" class="tab-content hidden flex-1 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-extrabold text-lg text-slate-900">🍽️ Kelola Menu Jualan</h2>
+            <p class="text-[11px] text-slate-500">Tambah menu baru atau edit harga & detail menu</p>
+          </div>
+          <button id="cancel-edit-menu-btn" type="button" onclick="resetMenuForm()" class="hidden text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-xl">
+            Batal Edit
+          </button>
+        </div>
+
+        <form id="menu-form" onsubmit="handleMenuFormSubmit(event)" class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 id="menu-form-title" class="font-bold text-sm text-slate-900">+ Tambah Menu Baru</h3>
+            <span id="menu-edit-badge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Mode Edit</span>
+          </div>
+
+          <input type="hidden" id="edit-menu-id" />
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Menu</label>
+            <input type="text" id="menu-name-input" required placeholder="Contoh: Es Kopi Susu Gula Aren" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Harga (Rp)</label>
+              <input type="number" id="menu-price-input" required min="500" step="500" placeholder="8000" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Kategori</label>
+              <select id="menu-category-input" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+                <option value="Makanan Berat">Makanan Berat</option>
+                <option value="Camilan">Camilan</option>
+                <option value="Minuman">Minuman</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Stan</label>
+              <input type="text" id="menu-stall-input" required placeholder="Stand Bu Siti" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Emoji</label>
+              <input type="text" id="menu-emoji-input" maxlength="4" value="🍽️" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl text-center" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+            <input type="text" id="menu-desc-input" placeholder="Deskripsi menu untuk pembeli..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+          </div>
+
+          <button id="menu-submit-btn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+            + Simpan Menu Jualan
+          </button>
+        </form>
+
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wide">Daftar Menu Jualan Aktif</h3>
+          <div id="seller-menu-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PENJUAL: BAR 3 RIWAYAT PEMBELI        -->
+      <!-- ========================================== -->
+      <section id="tab-seller-history" class="tab-content hidden flex-1 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-extrabold text-lg text-slate-900">🧾 Riwayat Pembeli</h2>
+            <p class="text-[11px] text-slate-500">Catatan pesanan seluruh pembeli & omzet kantin</p>
+          </div>
+          <button onclick="clearAllOrdersHistory()" class="text-xs text-red-500 font-semibold hover:underline">Reset Riwayat</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+            <span class="text-[10px] font-semibold text-slate-500 block">Total Transaksi</span>
+            <span id="history-total-count" class="font-extrabold text-lg text-slate-900">0 Pesanan</span>
+          </div>
+          <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200">
+            <span class="text-[10px] font-semibold text-emerald-700 block">Omzet (Selesai)</span>
+            <span id="history-completed-revenue" class="font-extrabold text-lg text-emerald-700">Rp0</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="setHistoryFilter('Semua')" id="hfilter-Semua" class="hfilter-btn bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Semua</button>
+          <button onclick="setHistoryFilter('Selesai')" id="hfilter-Selesai" class="hfilter-btn bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-semibold">Selesai</button>
+        </div>
+
+        <div id="seller-history-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MODE PENJUAL: BAR 4 AKUN PENJUAL           -->
+      <!-- ========================================== -->
+      <section id="tab-seller-account" class="tab-content hidden flex-1 p-4 space-y-4">
+        <h2 class="font-extrabold text-lg text-slate-900">👤 Akun Penjual</h2>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3.5 shadow-2xs">
+          <div class="w-14 h-14 rounded-full bg-slate-900 text-amber-300 font-extrabold text-xl flex items-center justify-center shrink-0">
+            🏪
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 id="seller-display-name" class="font-extrabold text-base text-slate-900 truncate">KantinOn • Stan Utama</h3>
+            <p id="seller-display-owner" class="text-xs text-slate-500 truncate">Pengelola: Aqsha • Jam Buka: 07.00 - 14.00 WIB</p>
+            <span class="inline-block mt-1 text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Akses Penjual (PIN Terkunci)</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+          <h4 class="font-bold text-sm text-slate-800">Profil Stan & Penjual</h4>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Stan / Kantin</label>
+            <input type="text" id="input-seller-stall" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Penjual / Petugas</label>
+            <input type="text" id="input-seller-owner" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jam Operasional</label>
+            <input type="text" id="input-seller-hours" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <button type="button" onclick="saveSellerProfile()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+            Simpan Profil Penjual
+          </button>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs space-y-1">
+          <p class="font-bold text-slate-800">🔐 Keamanan PIN Dashboard Penjual</p>
+          <p class="text-slate-600">PIN aktif saat ini: <strong class="font-mono text-slate-900" id="seller-pin-preview">1234</strong></p>
+          <p class="text-[11px] text-slate-400">Untuk mengubah PIN permanen, edit nilai <code class="text-slate-600">SELLER_PIN</code> di bagian script pada file <code class="text-slate-600">index.html</code>.</p>
+        </div>
+
+        <button type="button" onclick="logoutToLoginScreen()" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold py-2.5 rounded-xl text-xs transition">
+          Keluar dari Dashboard Penjual
+        </button>
+      </section>
+
+      <!-- Bottom Nav Khusus Pembeli (4 Tab) -->
       <nav id="buyer-bottom-nav" class="fixed bottom-0 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
-        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-0.5 text-emerald-600 font-bold w-16">
+        <button onclick="switchTab('home')" id="nav-home" class="buyer-nav-btn flex flex-col items-center gap-0.5 text-emerald-600 font-bold w-16">
           <span class="text-xl">🏠</span>
           <span class="text-[11px]">Beranda</span>
         </button>
 
-        <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+        <button onclick="switchTab('cart')" id="nav-cart" class="buyer-nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
           <span class="text-xl">🛒</span>
           <span id="nav-cart-badge" class="hidden absolute -top-1 right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
           <span class="text-[11px]">Keranjang</span>
         </button>
 
-        <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+        <button onclick="switchTab('orders')" id="nav-orders" class="buyer-nav-btn relative flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
           <span class="text-xl">🧾</span>
           <span id="nav-orders-badge" class="hidden absolute -top-1 right-2 bg-amber-400 text-slate-900 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
           <span class="text-[11px]">Pesanan</span>
         </button>
 
-        <button onclick="switchTab('account')" id="nav-account" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+        <button onclick="switchTab('account')" id="nav-account" class="buyer-nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">👤</span>
+          <span class="text-[11px]">Akun</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Nav Khusus Penjual (4 Bar: Pesanan, Menu, Riwayat, Akun) -->
+      <nav id="seller-bottom-nav" class="hidden fixed bottom-0 w-full max-w-md bg-slate-900 text-white border-t border-slate-800 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
+        <button onclick="switchTab('seller-orders')" id="snav-seller-orders" class="seller-nav-btn flex flex-col items-center gap-0.5 text-amber-400 font-bold w-16">
+          <span class="text-xl">📦</span>
+          <span class="text-[11px]">Pesanan</span>
+        </button>
+
+        <button onclick="switchTab('seller-menu')" id="snav-seller-menu" class="seller-nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">🍽️</span>
+          <span class="text-[11px]">Menu</span>
+        </button>
+
+        <button onclick="switchTab('seller-history')" id="snav-seller-history" class="seller-nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
+          <span class="text-xl">🧾</span>
+          <span class="text-[11px]">Riwayat</span>
+        </button>
+
+        <button onclick="switchTab('seller-account')" id="snav-seller-account" class="seller-nav-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold w-16">
           <span class="text-xl">👤</span>
           <span class="text-[11px]">Akun</span>
         </button>
@@ -447,7 +617,7 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
             <h3 class="font-extrabold text-base text-slate-900">🔄 Ganti atau Tambah Akun</h3>
-            <p class="text-[11px] text-slate-500">Bisa dipakai teman atau penguji secara bergantian</p>
+            <p class="text-[11px] text-slate-500">Setiap akun punya riwayat pesanan & saldo terpisah</p>
           </div>
           <button onclick="closeSwitchUserModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
         </div>
@@ -474,7 +644,7 @@
     // PIN khusus penjual (bisa diubah sesuai kebutuhan)
     const SELLER_PIN = "1234";
 
-    const menuData = [
+    const defaultMenuData = [
       { id: 1, name: "Nasi Goreng Spesial Kantin", category: "Makanan Berat", price: 12000, stall: "Stand Bu Siti", emoji: "🍛", desc: "Nasi goreng telur ceplok, suwiran ayam, dan kerupuk." },
       { id: 2, name: "Mie Ayam Bakso", category: "Makanan Berat", price: 13000, stall: "Stand Pak Budi", emoji: "🍜", desc: "Mie kenyal dengan ayam kecap manis & 2 bakso sapi." },
       { id: 3, name: "Ayam Geprek Sambal Bawang", category: "Makanan Berat", price: 15000, stall: "Stand Bu Siti", emoji: "🍗", desc: "Nasi hangat + ayam crispy geprek level pedas." },
@@ -496,13 +666,21 @@
 
     const STATUS_OPTIONS = ["Dalam Antrian", "Baru Dimasak", "Sudah Jadi", "Selesai"];
 
+    let menuData = JSON.parse(localStorage.getItem("kantinon_menu_v32")) || [...defaultMenuData];
+    let sellerProfile = JSON.parse(localStorage.getItem("kantinon_seller_v32")) || {
+      stall: "KantinOn • Stan Utama",
+      owner: "Aqsha",
+      hours: "07.00 - 14.00 WIB"
+    };
+
     let currentRole = null; // "buyer" atau "seller"
     let currentCategory = "Semua";
+    let historyFilter = "Semua";
     let cart = [];
-    let orders = JSON.parse(localStorage.getItem("kantinon_orders_v30")) || [];
+    let orders = JSON.parse(localStorage.getItem("kantinon_orders_v32")) || [];
     let isProcessingTopUp = false;
 
-    let usersState = JSON.parse(localStorage.getItem("kantinon_users_v30")) || {
+    let usersState = JSON.parse(localStorage.getItem("kantinon_users_v32")) || {
       activeId: "u-aqsha",
       list: [
         {
@@ -520,15 +698,30 @@
       return usersState.list.find(u => u.id === usersState.activeId) || usersState.list[0];
     }
 
+    function getOrdersForActiveUser() {
+      const user = getActiveUser();
+      return orders.filter(o => o.userId === user.id);
+    }
+
     function saveUsersState() {
-      localStorage.setItem("kantinon_users_v30", JSON.stringify(usersState));
+      localStorage.setItem("kantinon_users_v32", JSON.stringify(usersState));
       syncProfileUI();
+      renderOrders();
+    }
+
+    function saveMenuState() {
+      localStorage.setItem("kantinon_menu_v32", JSON.stringify(menuData));
+      renderMenu();
+      renderSellerMenuList();
     }
 
     function saveOrdersState() {
-      localStorage.setItem("kantinon_orders_v30", JSON.stringify(orders));
+      localStorage.setItem("kantinon_orders_v32", JSON.stringify(orders));
       renderOrders();
-      if (currentRole === "seller") renderSellerDashboard();
+      if (currentRole === "seller") {
+        renderSellerDashboard();
+        renderSellerHistory();
+      }
     }
 
     const formatRp = (num) => "Rp" + Number(num || 0).toLocaleString("id-ID");
@@ -561,6 +754,7 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-app-shell").classList.remove("hidden");
       document.getElementById("buyer-bottom-nav").classList.remove("hidden");
+      document.getElementById("seller-bottom-nav").classList.add("hidden");
       document.getElementById("header-topup-btn").classList.remove("hidden");
       document.getElementById("header-role-badge").textContent = "| Pembeli";
 
@@ -583,15 +777,17 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-app-shell").classList.remove("hidden");
       document.getElementById("buyer-bottom-nav").classList.add("hidden");
+      document.getElementById("seller-bottom-nav").classList.remove("hidden");
       document.getElementById("header-topup-btn").classList.add("hidden");
       document.getElementById("header-role-badge").textContent = "| Penjual";
-      document.getElementById("header-greeting").textContent = "Dashboard Petugas Kantin";
+      document.getElementById("header-greeting").textContent = `${sellerProfile.stall} • ${sellerProfile.owner}`;
 
-      switchTab("seller");
+      switchTab("seller-orders");
     }
 
     function logoutToLoginScreen() {
       currentRole = null;
+      resetMenuForm();
       document.getElementById("login-seller-pin").value = "";
       document.getElementById("login-seller-error").classList.add("hidden");
       document.getElementById("main-app-shell").classList.add("hidden");
@@ -600,14 +796,17 @@
     }
 
     function switchTab(tabName) {
-      if (currentRole === "buyer" && tabName === "seller") return;
-      if (currentRole === "seller" && tabName !== "seller") return;
+      const buyerTabs = ["home", "cart", "orders", "account"];
+      const sellerTabs = ["seller-orders", "seller-menu", "seller-history", "seller-account"];
+
+      if (currentRole === "buyer" && !buyerTabs.includes(tabName)) return;
+      if (currentRole === "seller" && !sellerTabs.includes(tabName)) return;
 
       document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
       document.getElementById("tab-" + tabName).classList.remove("hidden");
 
       if (currentRole === "buyer") {
-        document.querySelectorAll(".nav-btn").forEach(btn => {
+        document.querySelectorAll(".buyer-nav-btn").forEach(btn => {
           btn.classList.remove("text-emerald-600", "font-bold");
           btn.classList.add("text-slate-400", "font-semibold");
         });
@@ -616,13 +815,28 @@
           activeBtn.classList.remove("text-slate-400", "font-semibold");
           activeBtn.classList.add("text-emerald-600", "font-bold");
         }
+        if (tabName === "orders") renderOrders();
       } else if (currentRole === "seller") {
-        renderSellerDashboard();
+        document.querySelectorAll(".seller-nav-btn").forEach(btn => {
+          btn.classList.remove("text-amber-400", "font-bold");
+          btn.classList.add("text-slate-400", "font-semibold");
+        });
+        const activeBtn = document.getElementById("snav-" + tabName);
+        if (activeBtn) {
+          activeBtn.classList.remove("text-slate-400", "font-semibold");
+          activeBtn.classList.add("text-amber-400", "font-bold");
+        }
+
+        if (tabName === "seller-orders") renderSellerDashboard();
+        if (tabName === "seller-menu") renderSellerMenuList();
+        if (tabName === "seller-history") renderSellerHistory();
+        if (tabName === "seller-account") syncSellerProfileUI();
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // Katalog Menu Pembeli
     function renderMenu() {
       const container = document.getElementById("menu-list");
       const keyword = document.getElementById("search-input").value.toLowerCase();
@@ -670,8 +884,121 @@
       renderMenu();
     }
 
+    // Tambah & Edit Menu di Dashboard Penjual
+    function renderSellerMenuList() {
+      const container = document.getElementById("seller-menu-list");
+      if (menuData.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">Belum ada menu jualan. Tambahkan menu baru di atas!</div>`;
+        return;
+      }
+
+      container.innerHTML = menuData.map(item => `
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-slate-900 truncate">${item.name}</p>
+              <p class="text-[11px] font-extrabold text-emerald-600">${formatRp(item.price)} <span class="text-slate-400 font-medium">• ${item.category}</span></p>
+              <p class="text-[10px] text-slate-500 truncate">${item.stall}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editMenuItem(${item.id})" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">
+              Edit
+            </button>
+            <button type="button" onclick="deleteMenuItem(${item.id})" class="bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold px-2 py-1.5 rounded-lg transition">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editMenuItem(id) {
+      const item = menuData.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById("edit-menu-id").value = item.id;
+      document.getElementById("menu-name-input").value = item.name;
+      document.getElementById("menu-price-input").value = item.price;
+      document.getElementById("menu-category-input").value = item.category;
+      document.getElementById("menu-stall-input").value = item.stall;
+      document.getElementById("menu-emoji-input").value = item.emoji;
+      document.getElementById("menu-desc-input").value = item.desc;
+
+      document.getElementById("menu-form-title").textContent = "✏️ Edit Menu Jualan";
+      document.getElementById("menu-edit-badge").classList.remove("hidden");
+      document.getElementById("cancel-edit-menu-btn").classList.remove("hidden");
+      document.getElementById("menu-submit-btn").textContent = "Simpan Perubahan Menu";
+      document.getElementById("menu-submit-btn").className = "w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow transition";
+      document.getElementById("menu-form").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetMenuForm() {
+      document.getElementById("edit-menu-id").value = "";
+      document.getElementById("menu-name-input").value = "";
+      document.getElementById("menu-price-input").value = "";
+      document.getElementById("menu-category-input").value = "Makanan Berat";
+      document.getElementById("menu-stall-input").value = sellerProfile.stall || "Stand Kantin";
+      document.getElementById("menu-emoji-input").value = "🍽️";
+      document.getElementById("menu-desc-input").value = "";
+
+      document.getElementById("menu-form-title").textContent = "+ Tambah Menu Baru";
+      document.getElementById("menu-edit-badge").classList.add("hidden");
+      document.getElementById("cancel-edit-menu-btn").classList.add("hidden");
+      document.getElementById("menu-submit-btn").textContent = "+ Simpan Menu Jualan";
+      document.getElementById("menu-submit-btn").className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition";
+    }
+
+    function handleMenuFormSubmit(event) {
+      event.preventDefault();
+      const editId = document.getElementById("edit-menu-id").value;
+      const name = document.getElementById("menu-name-input").value.trim();
+      const price = parseInt(document.getElementById("menu-price-input").value, 10);
+      const category = document.getElementById("menu-category-input").value;
+      const stall = document.getElementById("menu-stall-input").value.trim() || sellerProfile.stall;
+      const emoji = document.getElementById("menu-emoji-input").value.trim() || "🍽️";
+      const desc = document.getElementById("menu-desc-input").value.trim() || "Menu segar kantin sekolah.";
+
+      if (!name || !price || price < 500) {
+        alert("Isi nama menu dan harga minimal Rp500.");
+        return;
+      }
+
+      if (editId) {
+        const idx = menuData.findIndex(m => String(m.id) === String(editId));
+        if (idx !== -1) {
+          menuData[idx] = { ...menuData[idx], name, price, category, stall, emoji, desc };
+        }
+        saveMenuState();
+        resetMenuForm();
+        alert("Menu berhasil diperbarui!");
+      } else {
+        menuData.unshift({
+          id: Date.now(),
+          name,
+          price,
+          category,
+          stall,
+          emoji,
+          desc
+        });
+        saveMenuState();
+        resetMenuForm();
+        alert("Menu baru berhasil ditambahkan ke katalog!");
+      }
+    }
+
+    function deleteMenuItem(id) {
+      if (!confirm("Hapus menu ini dari daftar jualan?")) return;
+      menuData = menuData.filter(m => m.id !== id);
+      saveMenuState();
+    }
+
+    // Keranjang & Checkout Pembeli
     function addToCart(id) {
       const product = menuData.find(m => m.id === id);
+      if (!product) return;
       const existing = cart.find(c => c.id === id);
       if (existing) existing.qty += 1;
       else cart.push({ ...product, qty: 1 });
@@ -760,6 +1087,7 @@
       }
 
       const newOrder = {
+        id: "ord-" + Date.now() + "-" + Math.floor(100 + Math.random() * 900),
         userId: user.id,
         code: "#KTN-" + Math.floor(100 + Math.random() * 900),
         name,
@@ -779,28 +1107,34 @@
       switchTab("orders");
     }
 
+    // Pesanan Pembeli (Hanya milik akun pembeli yang sedang aktif)
     function renderOrders() {
+      const user = getActiveUser();
+      const userOrders = getOrdersForActiveUser();
+
+      document.getElementById("buyer-orders-owner-label").textContent = `Akun aktif: ${user.name} (${user.kelas})`;
+
       const badge = document.getElementById("nav-orders-badge");
-      if (orders.length > 0) {
-        badge.textContent = orders.length;
+      if (userOrders.length > 0) {
+        badge.textContent = userOrders.length;
         badge.classList.remove("hidden");
       } else {
         badge.classList.add("hidden");
       }
 
       const container = document.getElementById("orders-list");
-      if (orders.length === 0) {
+      if (userOrders.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
             <div class="text-4xl">📋</div>
-            <p class="text-sm font-bold text-slate-700">Belum ada pesanan</p>
-            <p class="text-xs text-slate-400">Riwayat dan status pesananmu akan muncul di sini.</p>
+            <p class="text-sm font-bold text-slate-700">Belum ada pesanan untuk akun ${user.name}</p>
+            <p class="text-xs text-slate-400">Pesanan dari akun pembeli lain tidak digabungkan ke akun ini.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = orders.map((ord, idx) => `
+      container.innerHTML = userOrders.map(ord => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 shadow-2xs">
           <div class="flex justify-between items-center border-b border-slate-100 pb-2">
             <div>
@@ -823,7 +1157,7 @@
               <span class="font-extrabold text-sm text-slate-900">${formatRp(ord.total)}</span>
             </div>
             ${ord.status === "Sudah Jadi" ? `
-              <button onclick="updateOrderStatus(${idx}, 'Selesai')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+              <button onclick="updateOrderById('${ord.id}', 'Selesai')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
                 Pesanan Diterima ✓
               </button>
             ` : ord.status === "Selesai" ? `<span class="text-xs font-bold text-emerald-600">✓ Selesai</span>` : `<span class="text-[11px] text-slate-400 font-semibold">Menunggu penjual...</span>`}
@@ -832,12 +1166,14 @@
       `).join("");
     }
 
-    function updateOrderStatus(index, newStatus) {
-      if (!orders[index]) return;
-      orders[index].status = newStatus;
+    function updateOrderById(orderId, newStatus) {
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      orders[idx].status = newStatus;
       saveOrdersState();
     }
 
+    // Dashboard Penjual Bar 1: Pesanan (Semua pesanan pembeli)
     function renderSellerDashboard() {
       document.getElementById("count-antrian").textContent = orders.filter(o => o.status === "Dalam Antrian").length;
       document.getElementById("count-masak").textContent = orders.filter(o => o.status === "Baru Dimasak").length;
@@ -849,13 +1185,13 @@
           <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
             <div class="text-4xl">🍽️</div>
             <p class="text-sm font-bold text-slate-700">Belum ada pesanan masuk</p>
-            <p class="text-xs text-slate-400">Pesanan dari mode pembeli akan muncul di sini.</p>
+            <p class="text-xs text-slate-400">Pesanan dari berbagai akun pembeli akan muncul di sini.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = orders.map((ord, idx) => `
+      container.innerHTML = orders.map(ord => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3 shadow-2xs">
           <div class="flex justify-between items-center border-b border-slate-100 pb-2">
             <div>
@@ -880,7 +1216,7 @@
                 return `
                   <button 
                     type="button"
-                    onclick="updateOrderStatus(${idx}, '${st}')"
+                    onclick="updateOrderById('${ord.id}', '${st}')"
                     class="py-2 px-2 rounded-xl text-[11px] font-bold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}"
                   >
                     ${st}
@@ -893,9 +1229,86 @@
       `).join("");
     }
 
-    function clearHistory() {
+    // Dashboard Penjual Bar 3: Riwayat Pembeli
+    function setHistoryFilter(mode) {
+      historyFilter = mode;
+      ["Semua", "Selesai"].forEach(m => {
+        const btn = document.getElementById("hfilter-" + m);
+        if (m === mode) {
+          btn.className = "hfilter-btn bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold";
+        } else {
+          btn.className = "hfilter-btn bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-semibold";
+        }
+      });
+      renderSellerHistory();
+    }
+
+    function renderSellerHistory() {
+      const completedOrders = orders.filter(o => o.status === "Selesai");
+      const totalRevenue = completedOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+      document.getElementById("history-total-count").textContent = `${orders.length} Pesanan`;
+      document.getElementById("history-completed-revenue").textContent = formatRp(totalRevenue);
+
+      const list = historyFilter === "Selesai" ? completedOrders : orders;
+      const container = document.getElementById("seller-history-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">Belum ada riwayat pembeli pada kategori ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(ord => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-extrabold text-slate-900">${ord.name}</span>
+              <span class="text-[11px] text-slate-500">• ${ord.kelas || "-"} (${ord.code})</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${getStatusBadgeClass(ord.status)}">${ord.status}</span>
+          </div>
+          <p class="text-[11px] text-slate-600">${ord.items.map(i => `${i.name} (${i.qty}x)`).join(", ")}</p>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+            <span class="text-slate-400">${ord.payment} • ${ord.time} WIB</span>
+            <span class="font-extrabold text-slate-900">${formatRp(ord.total)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Dashboard Penjual Bar 4: Akun Penjual
+    function syncSellerProfileUI() {
+      document.getElementById("seller-display-name").textContent = sellerProfile.stall;
+      document.getElementById("seller-display-owner").textContent = `Pengelola: ${sellerProfile.owner} • Jam Buka: ${sellerProfile.hours}`;
+      document.getElementById("input-seller-stall").value = sellerProfile.stall;
+      document.getElementById("input-seller-owner").value = sellerProfile.owner;
+      document.getElementById("input-seller-hours").value = sellerProfile.hours;
+      document.getElementById("seller-pin-preview").textContent = SELLER_PIN;
+    }
+
+    function saveSellerProfile() {
+      sellerProfile.stall = document.getElementById("input-seller-stall").value.trim() || "KantinOn • Stan Utama";
+      sellerProfile.owner = document.getElementById("input-seller-owner").value.trim() || "Penjual";
+      sellerProfile.hours = document.getElementById("input-seller-hours").value.trim() || "07.00 - 14.00 WIB";
+      localStorage.setItem("kantinon_seller_v32", JSON.stringify(sellerProfile));
+      if (currentRole === "seller") {
+        document.getElementById("header-greeting").textContent = `${sellerProfile.stall} • ${sellerProfile.owner}`;
+      }
+      syncSellerProfileUI();
+      alert("Profil penjual berhasil disimpan!");
+    }
+
+    // Hapus riwayat hanya milik akun pembeli yang sedang aktif
+    function clearBuyerHistory() {
+      const user = getActiveUser();
+      orders = orders.filter(o => o.userId !== user.id);
+      saveOrdersState();
+    }
+
+    // Reset seluruh riwayat pesanan dari dashboard penjual
+    function clearAllOrdersHistory() {
+      if (!confirm("Hapus seluruh riwayat pesanan semua pembeli?")) return;
       orders = [];
-      localStorage.removeItem("kantinon_orders_v30");
       saveOrdersState();
     }
 
@@ -1107,6 +1520,7 @@
     }
 
     syncProfileUI();
+    syncSellerProfileUI();
     renderMenu();
     updateCartUI();
     renderOrders();
